@@ -14,7 +14,7 @@ Pedidos com status `'Em andamento'` ou `'Cancelado'` **não** contam como venda,
 Os status possíveis são: `'Concluído'`, `'Em andamento'` e `'Cancelado'`.
 
 - **Onde é aplicada:** coluna `pedidos.status`.
-- **Pendência conhecida:** hoje a base tem os dois valores `'andamento'` e `'Em andamento'` para o mesmo significado. Eles precisam ser padronizados para `'Em andamento'`, e a coluna deve ganhar uma constraint `CHECK` com os três valores permitidos.
+- **Onde é aplicada:** constraint `CK_pedidos_status` (criada em `database/03_alter_tables.sql`), que só aceita os três valores acima.
 
 ## RN03 — Cliente é único por e-mail e por CPF
 
@@ -78,12 +78,11 @@ Um produto está com estoque baixo quando tem menos de 10 unidades.
 
 ## RN12 — Ordem de execução dos scripts
 
-Os scripts de `database/` devem rodar nesta ordem: `01` → `02` → `04` → `03` → `05` → `06`. O arquivo `04` vem antes do `03` porque o `03` insere colunas que só existem depois do `04`.
+Os scripts de `database/` rodam na ordem numérica: `01` → `02` → `03` → `04` → `05` → `06`. As colunas complementares são criadas no `03_alter_tables.sql`, antes da carga inicial do `04_insert_data.sql`.
 
 - **Onde é aplicada:** documentação (ver README) e execução manual no SSMS.
-- **Por quê:** rodar na ordem numérica quebra a carga com erro de coluna inexistente.
+- **Por quê:** cada script só usa objetos criados pelos anteriores.
 
 ## Pendências conhecidas
 
-- Padronizar o vocabulário de `pedidos.status` (RN02) e criar o `CHECK` de status.
 - Confirmar as contagens no SSMS rodando `database/06_validate_database.sql` (esperado: 53 clientes, 55 produtos, 53 pedidos, 55 itens_pedido).
