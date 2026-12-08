@@ -17,8 +17,8 @@ avero-sales-database/
 ├── database/                  # criação, carga e validação do banco
 │   ├── 01_create_database.sql
 │   ├── 02_create_tables.sql
-│   ├── 03_insert_data.sql
-│   ├── 04_alter_tables.sql
+│   ├── 03_alter_tables.sql
+│   ├── 04_insert_data.sql
 │   ├── 05_insert_sample_data.sql
 │   └── 06_validate_database.sql
 ├── queries/              # 11 análises comerciais (1 arquivo por análise)
@@ -83,16 +83,32 @@ O detalhamento de cada coluna está em [`docs/dicionario_de_dados.md`](docs/dici
 
 ## Como executar
 
-> ⚠️ **Atenção à ordem:** o arquivo `04_alter_tables.sql` precisa rodar **antes** do `03_insert_data.sql`, porque o `03` insere colunas que só passam a existir depois do `04`. A ordem numérica dos arquivos não é a ordem de execução.
+Execute os scripts na ordem numérica, de `01` a `06`:
 
 1. `database/01_create_database.sql` — cria o banco `AveroDB`
 2. `database/02_create_tables.sql` — cria as 4 tabelas
-3. `database/04_alter_tables.sql` — adiciona as colunas complementares
-4. `database/03_insert_data.sql` — carga inicial
+3. `database/03_alter_tables.sql` — adiciona as colunas complementares e o `CHECK` de status
+4. `database/04_insert_data.sql` — carga inicial
 5. `database/05_insert_sample_data.sql` — carga de 50 registros por tabela (com proteção contra execução duplicada)
 6. `database/06_validate_database.sql` — valida integridade e contagens
 
 Contagens esperadas após a carga: **53 clientes, 55 produtos, 53 pedidos, 55 itens_pedido**.
+
+## Resultados das análises
+
+Números obtidos com a carga completa dos scripts (53 clientes, 55 produtos, 53 pedidos, 55 itens), contando **só pedidos concluídos** como receita e sem incluir frete:
+
+| Indicador | Resultado |
+|---|---|
+| Faturamento total (pedidos concluídos) | R$ 82.430,00 |
+| Pedidos concluídos | 17 de 53 |
+| Ticket médio por pedido concluído | R$ 4.848,82 |
+| Pedidos por status | 17 concluídos · 18 em andamento · 18 cancelados |
+| Categoria campeã de faturamento | Câmera — R$ 17.400,00 (21,1% do total) |
+| Produto campeão de faturamento | Camera Alpha A6400 — R$ 17.400,00 (3 unidades) |
+| Forma de pagamento com maior faturamento | Boleto bancário — R$ 32.340,00 |
+
+Leitura rápida: só 1 em cada 3 pedidos vira receita, e o faturamento se concentra em itens de ticket alto (câmeras, notebooks e smartphones). As consultas que geram esses números estão em `queries/`.
 
 ## Análises comerciais (`queries/`)
 
