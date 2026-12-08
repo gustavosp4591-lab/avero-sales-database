@@ -1,8 +1,7 @@
 -- 11_pedidos_por_status.sql
 -- Objetivo: quantos pedidos existem em cada status.
--- É também um diagnóstico: se "andamento" e "Em andamento"
--- aparecerem em linhas separadas, o vocabulário de status
--- ainda está inconsistente e precisa ser padronizado.
+-- O vocabulário de status é padronizado ('Concluído',
+-- 'Em andamento', 'Cancelado') e protegido por CHECK.
 -- Tabelas: pedidos
 
 USE AveroDB;
