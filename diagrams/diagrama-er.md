@@ -56,6 +56,5 @@ erDiagram
 
 ## Observação
 
-O vocabulário de `pedidos.status` ainda precisa ser padronizado na base
-(`'andamento'` e `'Em andamento'` são valores diferentes hoje).
-Valores usados: `'Concluído'`, `'Em andamento'`, `'Cancelado'`.
+O vocabulário de `pedidos.status` é padronizado e protegido por `CHECK`:
+`'Concluído'`, `'Em andamento'`, `'Cancelado'`.
